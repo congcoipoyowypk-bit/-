@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>前浪生涯陪跑 | 南邮管院INS风服务平台</title>
+    <style>
+        /* 全局变量 INS温柔治愈色系 */
+        :root {
+            --milk-blue: #b8e0f5;
+            --soft-blue: #7bb8e3;
+            --cream: #fff9e8;
+            --mint: #c7e9d8;
+            --warm-beige: #fdf2e3;
+            --text-dark: #3a444e;
+            --text-light: #707c88;
+            --white-card: #ffffffdd;
+            --shadow-soft: 0 4px 16px rgba(123, 184, 227, 0.18);
+            --shadow-float: 0 8px 24px rgba(123, 184, 227, 0.22);
+            --radius-xl: 22px;
+            --radius-lg: 16px;
+            --radius-md: 12px;
+            --transition-ins: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: "Segoe UI", "Microsoft YaHei", PingFang SC, sans-serif;
+            /* 水彩渐变ins背景 */
+            background: linear-gradient(160deg, var(--cream) 0%, var(--milk-blue) 100%);
+            background-attachment: fixed;
+            color: var(--text-dark);
+            line-height: 1.7;
+            padding-bottom: 80px;
+        }
+        /* 顶部头部 水彩渐变横幅 */
+        .app-header {
+            background: linear-gradient(135deg, var(--soft-blue), var(--milk-blue));
+            position: sticky;
+            top: 0;
+            z-index: 99;
+            padding: 24px 16px;
+            text-align: center;
+            box-shadow: var(--shadow-soft);
+            border-bottom-left-radius: 30px;
+            border-bottom-right-radius: 30px;
+        }
+        .app-header h1 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: #fff;
+            letter-spacing: 1px;
+        }
+        .app-header p {
+            font-size: 0.9rem;
+            color: #ffffffee;
+            margin-top: 6px;
+        }
+        /* 主容器 居中留白 */
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 24px 16px;
+        }
+        /* 页面切换动画 */
+        .page {
+            display: none;
+            animation: softFade 0.4s ease-out;
+        }
+        .page.active {
+            display: block;
+        }
+        @keyframes softFade {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* INS风通用卡片 半透白+圆角+水彩阴影 */
+        .card {
+            background: var(--white-card);
+            border-radius: var(--radius-xl);
+            padding: 22px;
+            margin-bottom: 22px;
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition-ins);
+            border: 1px solid rgba(255,255,255,0.6);
+        }
+        .card:hover {
+            box-shadow: var(--shadow-float);
+            transform: translateY(-3px);
+        }
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .card-desc {
+            font-size: 0.88rem;
+            color: var(--text-light);
+            margin-bottom: 18px;
+        }
+        /* 首页功能网格 两栏ins圆角按钮 */
+        .func-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+            margin: 26px 0;
+        }
+        .func-item {
+            background: var(--white-card);
+            border-radius: var(--radius-lg);
+            padding: 26px 12px;
+            text-align: center;
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition-ins);
+            cursor: pointer;
+            border: 1px solid rgba(255,255,255,0.7);
+        }
+        .func-item:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-float);
+            background: #fff;
+        }
+        .func-icon {
+            font-size: 2.4rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+        .func-text {
+            font-size: 0.94rem;
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+        /* 列表通用样式 师姐/资料 */
+        .list-item {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            padding: 18px 0;
+            border-bottom: 1px solid #e6eff7;
+        }
+        .list-item:last-child {
+            border-bottom: none;
+        }
+        .avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--milk-blue), var(--mint));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            flex-shrink: 0;
+            color: #fff;
+        }
+        .list-content {
+            flex: 1;
+        }
+        .list-name {
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 1.05rem;
+        }
+        .list-tag {
+            display: inline-block;
+            font-size: 0.76rem;
+            background-color: rgba(123, 184, 227, 0.15);
+            color: var(--soft-blue);
+            padding: 3px 10px;
+            border-radius: 24px;
+            margin: 6px 0;
+        }
+        .list-desc {
+            font-size: 0.86rem;
+            color: var(--text-light);
+        }
+        /* INS柔和按钮 */
+        .btn {
+            padding: 9px 18px;
+            border-radius: var(--radius-md);
+            border: none;
+            font-size: 0.88rem;
+            cursor: pointer;
+            transition: var(--transition-ins);
+            white-space: nowrap;
+            font-weight: 500;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--soft-blue), var(--milk-blue));
+            color: #fff;
+        }
+        .btn-primary:hover {
+            opacity: 0.9;
+            transform: scale(1.03);
+        }
+        .btn-warm {
+            background: linear-gradient(135deg, #f7c895, var(--warm-beige));
+            color: #3a444e;
+        }
+        .btn-warm:hover {
+            opacity: 0.9;
+            transform: scale(1.03);
+        }
+        .btn-soft {
+            background: #e6eff7;
+            color: var(--soft-blue);
+        }
+        .btn-soft:hover {
+            background: var(--milk-blue);
+            color: #fff;
+        }
+        /* 输入框 柔和圆角 */
+        input, textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #dde9f3;
+            border-radius: var(--radius-md);
+            font-size: 0.9rem;
+            background: #ffffffdd;
+            transition: var(--transition-ins);
+            outline: none;
+            margin: 10px 0 18px;
+        }
+        input:focus, textarea:focus {
+            border-color: var(--soft-blue);
+            box-shadow: 0 0 0 4px rgba(123, 184, 227, 0.12);
+            background: #fff;
+        }
+        /* 底部Tab导航 */
+        .tab-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 76px;
+            background: #ffffffee;
+            display: flex;
+            border-top: 1px solid #dde9f3;
+            box-shadow: 0 -4px 12px rgba(123, 184, 227, 0.1);
+            z-index: 98;
+            border-top-left-radius: 24px;
+            border-top-right-radius: 24px;
+        }
+        .tab-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+            font-size: 0.82rem;
+            cursor: pointer;
+            transition: var(--transition-ins);
+        }
+        .tab-item.active {
+            color: var(--soft-blue);
+        }
+        .tab-icon {
+            font-size: 1.4rem;
+            margin-bottom: 5px;
+        }
+        /* 弹窗 INS半透圆角大框 */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(58, 68, 78, 0.35);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+        .modal-box {
+            background: #ffffff;
+            width: 100%;
+            max-width: 360px;
+            border-radius: var(--radius-xl);
+            padding: 26px;
+            box-shadow: 0 12px 40px rgba(123, 184, 227, 0.25);
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+        .modal-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 14px;
+            color: var(--text-dark);
+        }
+        .modal-text {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 16px;
+        }
+        .price-item {
+            padding: 10px 12px;
+            background: #f4f9fd;
+            border-radius: var(--radius-md);
+            margin-bottom: 10px;
+        }
+        .modal-buttons {
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+            margin-top: 22px;
+        }
+        /* 社区帖子样式 */
+        .post-item {
+            padding: 18px 0;
+            border-bottom: 1px solid #e6eff7;
+        }
+        .post-user {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+        .post-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--mint), var(--milk-blue));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            color: #fff;
+        }
+        .post-name {
+            font-size: 0.92rem;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+        .post-time {
+            font-size: 0.76rem;
+            color: var(--text-light);
+            margin-left: auto;
+        }
+        .post-content {
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            line-height: 1.75;
+        }
+        /* 分区小标题 侧边蓝条装饰 */
+        .section-title {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin: 30px 0 14px;
+            padding-left: 10px;
+            border-left: 4px solid var(--soft-blue);
+        }
+        /* ins小装饰花边文字 */
+        .decor-text {
+            font-style: italic;
+            color: var(--soft-blue);
+            font-size: 0.86rem;
+            text-align: center;
+            margin: 8px 0 16px;
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部水彩渐变头部 -->
+    <header class="app-header">
+        <h1>前浪生涯陪跑</h1>
+        <p>南邮管理学院 · 保研｜考研｜实习｜考公｜情绪疏导 全周期同辈陪伴</p>
+    </header>
+
+    <main class="container">
+        <!-- 1. 首页 -->
+        <div class="page active" id="page-index">
+            <div class="card" style="background: linear-gradient(140deg, var(--soft-blue), var(--milk-blue)); color:#fff;">
+                <div class="card-title" style="color:#fff;">✨ 欢迎来到前浪INS风陪伴平台</div>
+                <p class="decor-text" style="color:#ffffffdd;">以本院师姐经验，解决管院五大学业迷茫难题</p>
+                <p>一站式覆盖保研、考研、实习求职、公务员备考、学业情绪疏导全场景</p>
+            </div>
+
+            <div class="func-grid">
+                <div class="func-item" onclick="switchPage('page-teacher')">
+                    <span class="func-icon">👩‍🎓</span>
+                    <span class="func-text">直系师姐预约</span>
+                </div>
+                <div class="func-item" onclick="switchPage('page-resource')">
+                    <span class="func-icon">📚</span>
+                    <span class="func-text">学习资料中心</span>
+                </div>
+                <div class="func-item" onclick="switchPage('page-checkin')">
+                    <span class="func-icon">✅</span>
+                    <span class="func-text">每日学业打卡</span>
+                </div>
+                <div class="func-item" onclick="switchPage('page-resume')">
+                    <span class="func-icon">📄</span>
+                    <span class="func-text">简历/自述修改</span>
+                </div>
+                <div class="func-item" onclick="switchPage('page-community')" style="grid-column: 1 / -1;">
+                    <span class="func-icon">💬</span>
+                    <span class="func-text">同学社区交流广场</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">平台服务详情</div>
+                <p>✅ 管院直系应届上岸师姐一对一专属陪伴，完全贴合本校规则</p>
+                <p style="margin-top:8px;">✅ 问卷调研定制4类付费模式，高性价比适配学生预算</p>
+                <p style="margin-top:8px;">✅ 付费内部升学攻略 + 全院各专业免费期末复习资料双板块</p>
+                <p style="margin-top:8px;">✅ 线上/语音/线下/社群4种服务形式自由选择</p>
+                <p style="margin-top:8px;">✅ 开放社区自由提问、经验分享、同辈互助交流</p>
+            </div>
+
+            <div class="card">
+                <div class="card-title">📢 最新公告</div>
+                <p>1. 新用户首次咨询享立减10元专属优惠活动</p>
+                <p style="margin-top:8px;">2. 每周五晚19:30 免费保研/考研/考公线上经验分享会</p>
+                <p style="margin-top:8px;">3. 人力/工商/财管/电商全专业期末复习资料全部免费上线</p>
+            </div>
+        </div>
+
+        <!-- 2. 师姐预约页面（隐藏价格，点击弹窗展示付费方案） -->
+        <div class="page" id="page-teacher">
+            <div class="card-title">👩‍🎓 管院直系应届师姐列表</div>
+            <p class="card-desc">点击任意师姐，查看完整4类付费模式与服务形式</p>
+            <p class="decor-text">全部为本院同专业上岸学姐，熟悉校内全部政策规则</p>
+
+            <div class="list-item" onclick="showPriceModal('张师姐','人力资源管理','保研上岸','擅长综测加分、竞赛申报、推免面试、公考岗位选择')">
+                <div class="avatar">张</div>
+                <div class="list-content">
+                    <div class="list-name">张师姐 | 人力资源管理专业</div>
+                    <span class="list-tag">保研上岸</span>
+                    <div class="list-desc">擅长综测解读、竞赛加分、推免面试、国考岗位规划</div>
+                    <div style="font-size:0.8rem;color:var(--soft-blue);margin-top:4px;">点击查看全部付费方案</div>
+                </div>
+                <button class="btn btn-primary">查看方案</button>
+            </div>
+
+            <div class="list-item" onclick="showPriceModal('李师姐','工商管理','考研高分','擅长择校规划、专业课备考、行测申论复习、备考心态疏导')">
+                <div class="avatar">李</div>
+                <div class="list-content">
+                    <div class="list-name">李师姐 | 工商管理专业</div>
+                    <span class="list-tag">考研高分</span>
+                    <div class="list-desc">擅长考研择校、专业课规划、公务员行测申论复习、心态调节</div>
+                    <div style="font-size:0.8rem;color:var(--soft-blue);margin-top:4px;">点击查看全部付费方案</div>
+                </div>
+                <button class="btn btn-primary">查看方案</button>
+            </div>
+
+            <div class="list-item" onclick="showPriceModal('王师姐','电子商务','大厂Offer','擅长简历精修、面试模拟、国企/私企实习内推、选调生备考')">
+                <div class="avatar">王</div>
+                <div class="list-content">
+                    <div class="list-name">王师姐 | 电子商务专业</div>
+                    <span class="list-tag">大厂Offer</span>
+                    <div class="list-desc">擅长简历优化、线下面试模拟、实习内推、选调生备考指导</div>
+                    <div style="font-size:0.8rem;color:var(--soft-blue);margin-top:4px;">点击查看全部付费方案</div>
+                </div>
+                <button class="btn btn-primary">查看方案</button>
+            </div>
+        </div>
+
+        <!-- 3. 学习资料页面（付费+免费期末复习资料分区） -->
+        <div class="page" id="page-resource">
+            <div class="card-title">📚 管院专属学习资料中心</div>
+            <p class="card-desc">问卷D类纯干货买断资料，同时开放全院免费期末复习包</p>
+
+            <h3 class="section-title">付费内部升学资料（买断制 15-30元/份）</h3>
+            <div class="card">
+                <div class="list-item">
+                    <div class="list-content">
+                        <div class="list-name">管院保研全流程手册</div>
+                        <div class="list-desc">综测规则、竞赛加分、面试题库全套内部整理</div>
+                        <div style="color:#d16b6b;font-weight:500;margin-top:4px;">¥25 / 永久买断</div>
+                    </div>
+                    <button class="btn btn-warm" onclick="alert('资料买断成功，前往我的页面下载')">购买</button>
+                </div>
+                <div class="list-item">
+                    <div class="list-content">
+                        <div class="list-name">考研专业课真题&上岸笔记合集</div>
+                        <div class="list-desc">历届管院高分学姐整理核心复习资料</div>
+                        <div style="color:#d16b6b;font-weight:500;margin-top:4px;">¥30 / 永久买断</div>
+                    </div>
+                    <button class="btn btn-warm" onclick="alert('资料买断成功，前往我的页面下载')">购买</button>
+                </div>
+                <div class="list-item">
+                    <div class="list-content">
+                        <div class="list-name">公务员行测+申论复习全套资料</div>
+                        <div class="list-desc">经管类岗位真题、答题模板、岗位报考指南</div>
+                        <div style="color:#d16b6b;font-weight:500;margin-top:4px;">¥22 / 永久买断</div>
+                    </div>
+                    <button class="btn btn-warm" onclick="alert('资料买断成功，前往我的页面下载')">购买</button>
+                </div>
+                <div class="list-item">
+                    <div class="list-content">
+                        <div class="list-name">经管求职简历模板大全</div>
+                        <div class="list-desc">20+套保研/校招/公考通用优质简历模板</div>
+                        <div style="color:#d16b6b;font-weight:500;margin-top:4px;">¥18 / 永久买断</div>
+                    </div>
+                    <button class="btn btn-warm" onclick="alert('资料买断成功，前往我的页面下载')">购买</button>
+                </div>
+            </div>
+
+            <h3 class="section-title">🆓 各专业期末免费复习资料</h3>
+            <div class="card">
+                <div class="list-item">
+                    <div class="list-content">
+                        <div class="list-name">人力资源管理 · 期末重点+历年试卷</div>
+                        <div class="list-desc">考点梳理、背诵提纲、简答论述题库</div>
+                    </div>
+                    <button class="btn btn-soft" onclick="alert('免费资料领取成功，前往我的页面查看')">领取</button>
+                </div>
+                <div class="list-item">
+                    <div class="list-content">
+                        <div class="list-name">工商管理 · 管理学原理全套复习包</div>
+                        <div class="list-desc">核心考点、模拟卷、案例分析答题模板</div>
+                    </div>
+                    <button class="btn btn-soft" onclick="alert('免费资料领取成功，前往我的页面查看')">领取</button>
+                </div>
+                <div class="list-item">
+                    <div class="list-content">
+                        <div class="list-name">财务管理 · 会计+财管计算专项资料</div>
+                        <div class="list-desc">全套公式汇总、计算题真题、期末模拟试卷</div>
+                    </div>
+                    <button class="btn btn-soft" onclick="alert('免费资料领取成功，前往我的页面查看')">领取</button>
+                </div>
+                <div class="list-item">
+                    <div class="list-content">
+                        <div class="list-name">电子商务 · 专业综合期末复习资料</div>
+                        <div class="list-desc">名词解释、案例题、高频考点总结</div>
+                    </div>
+                    <button class="btn btn-soft" onclick="alert('免费资料领取成功，前往我的页面查看')">领取</button>
+                </div>
+                <div class="list-item">
+                    <div class="list-content">
+                        <div class="list-name">公共基础课 · 高数/英语/思政复习合集</div>
+                        <div class="list-desc">全院通用公共课期末全套复习材料</div>
+                    </div>
+                    <button class="btn btn-soft" onclick="alert('免费资料领取成功，前往我的页面查看')">领取</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. 学业打卡页面（同步新增考公打卡） -->
+        <div class="page" id="page-checkin">
+            <div class="card">
+                <div class="card-title">✅ 今日学业打卡</div>
+                <div class="card-desc">记录保研/考研/实习/考公每日任务，稳步推进目标</div>
+                <input type="text" placeholder="填写今日学习任务：如行测刷题、专业课背诵、简历修改等">
+                <button class="btn btn-primary" style="width:100%;" onclick="alert('打卡成功，继续坚持！')">提交今日打卡</button>
+            </div>
+
+            <div class="card">
+                <div class="card-title">⏰ 关键时间节点提醒</div>
+                <p>🔔 9月：保研综测材料集中申报</p>
+                <p style="margin-top:8px;">🔔 10月：研究生统考正式报名、国考公告发布</p>
+                <p style="margin-top:8px;">🔔 10-12月：秋季校招、省考岗位报名窗口期</p>
+                <p style="margin-top:8px;">🔔 次年3-4月：考研复试、省考笔试、春招投递</p>
+            </div>
+
+            <div class="card">
+                <div class="card-title">📝 师姐专属阶段性复盘</div>
+                <p class="card-desc">购买陪伴服务后，师姐定期生成专属学习复盘与调整建议</p>
+                <p style="color:var(--text-light);">暂无复盘记录，请先预约师姐陪伴服务</p>
+            </div>
+        </div>
+
+        <!-- 5. 简历&个人陈述修改页面 -->
+        <div class="page" id="page-resume">
+            <div class="card">
+                <div class="card-title">📄 简历 / 个人陈述 / 公考自我介绍 修改</div>
+                <div class="card-desc">上传文件或粘贴文本，师姐线上精细化批注优化</div>
+
+                <div style="border:1px dashed #c6dcec; padding:32px; text-align:center; border-radius:var(--radius-md);">
+                    <button class="btn btn-primary">点击上传简历/文书文件</button>
+                </div>
+
+                <textarea rows="6" placeholder="粘贴简历、保研个人陈述、公考自我介绍、实习面试文稿"></textarea>
+                <button class="btn btn-primary" style="width:100%;margin-top:12px;">提交修改需求</button>
+            </div>
+
+            <div class="card">
+                <div class="card-title">模板获取指引</div>
+                <p class="card-desc">全套保研、校招、公务员简历模板，前往资料商城买断获取</p>
+            </div>
+        </div>
+
+        <!-- 6. 社区互动页面 -->
+        <div class="page" id="page-community">
+            <div class="card">
+                <div class="card-title">💬 发布新交流话题</div>
+                <div class="card-desc">提问求助、分享保研/考研/考公经验、交流实习心得</div>
+                <textarea rows="4" placeholder="写下你的困惑、经验或想要交流的内容..."></textarea>
+                <button class="btn btn-primary" style="width:100%;" onclick="alert('发帖成功，等待同学交流回复！')">发布帖子</button>
+            </div>
+
+            <div class="card-title">最新社区同学交流</div>
+            <div class="card">
+                <div class="post-item">
+                    <div class="post-user">
+                        <div class="post-avatar">A</div>
+                        <div class="post-name">大二 工商管理同学</div>
+                        <div class="post-time">1小时前</div>
+                    </div>
+                    <div class="post-content">想问一下本院竞赛综测加分详细规则，有没有学长学姐可以解答一下？同时想了解本科考公适合哪些经管岗位？</div>
+                </div>
+                <div class="post-item">
+                    <div class="post-user">
+                        <div class="post-avatar">B</div>
+                        <div class="post-name">大三 人力专业同学</div>
+                        <div class="post-time">3小时前</div>
+                    </div>
+                    <div class="post-content">分享一下自己的考研择校心得，管院同学可以结合自身专业优势选择院校，同时顺带分享行测入门复习方法！</div>
+                </div>
+                <div class="post-item">
+                    <div class="post-user">
+                        <div class="post-avatar">C</div>
+                        <div class="post-name">大四 求职备考同学</div>
+                        <div class="post-time">昨天</div>
+                    </div>
+                    <div class="post-content">秋招投递进度分享，提醒大家尽早打磨简历，同时国考岗位筛选一定要提前做好规划！</div>
+                </div>
+                <div class="post-item">
+                    <div class="post-user">
+                        <div class="post-avatar">D</div>
+                        <div class="post-name">大一 电商专业同学</div>
+                        <div class="post-time">2天前</div>
+                    </div>
+                    <div class="post-content">刚入学很迷茫，想问问大家大一阶段重点提升哪些能力，对后续保研、考研、考公、实习都有帮助？</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 7. 个人中心页面 -->
+        <div class="page" id="page-mine">
+            <div class="card">
+                <div class="list-item" style="border:none;">
+                    <div class="avatar">😊</div>
+                    <div class="list-content">
+                        <div class="list-name">管院在读学员</div>
+                        <div class="list-desc">南京邮电大学 · 三牌楼管理学院</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div style="padding:14px 0; border-bottom:1px solid #e6eff7;">我的师姐预约订单</div>
+                <div style="padding:14px 0; border-bottom:1px solid #e6eff7;">已购/已领取学习资料</div>
+                <div style="padding:14px 0; border-bottom:1px solid #e6eff7;">每日学业打卡记录</div>
+                <div style="padding:14px 0; border-bottom:1px solid #e6eff7;">我的社区发布帖子</div>
+                <div style="padding:14px 0;">加入官方互助交流社群</div>
+            </div>
+
+            <div class="card" style="text-align:center; color:var(--text-light); font-size:0.8rem;">
+                前浪生涯陪跑 V3.0 | 南邮管院创业调研定制平台
+            </div>
+        </div>
+    </main>
+
+    <!-- 底部Tab导航栏 -->
+    <div class="tab-bar">
+        <div class="tab-item active" onclick="switchTab('page-index', this)">
+            <div class="tab-icon">🏠</div>
+            <div>首页</div>
+        </div>
+        <div class="tab-item" onclick="switchTab('page-teacher', this)">
+            <div class="tab-icon">👩‍🎓</div>
+            <div>师姐</div>
+        </div>
+        <div class="tab-item" onclick="switchTab('page-resource', this)">
+            <div class="tab-icon">📚</div>
+            <div>资料</div>
+        </div>
+        <div class="tab-item" onclick="switchTab('page-mine', this)">
+            <div class="tab-icon">👤</div>
+            <div>我的</div>
+        </div>
+    </div>
+
+    <!-- 付费方案弹窗（问卷4类付费模式+4种服务形式） -->
+    <div class="modal" id="priceModal">
+        <div class="modal-box">
+            <div class="modal-title" id="modalTeacherName">师姐完整陪伴付费方案</div>
+            <p class="modal-text">支持4种服务形式：线上微信随时答疑 / 预约语音一对一 / 校园线下轻面谈 / 长期社群干货陪伴</p>
+            <div class="price-item">
+                <strong>A. 轻量单次咨询｜30-50元/次</strong>
+                <p style="font-size:0.84rem;color:var(--text-light);margin-top:4px;">单次简历精修、面试1v1模拟、政策答疑，按需单次下单</p>
+            </div>
+            <div class="price-item">
+                <strong>B. 阶段性月度陪伴｜60-100元/月</strong>
+                <p style="font-size:0.84rem;color:var(--text-light);margin-top:4px;">月度社群答疑、学习打卡监督、月度规划复盘，适合中长期备考</p>
+            </div>
+            <div class="price-item">
+                <strong>C. 长期全周期对赌服务｜全学期跟进，分段定价</strong>
+                <p style="font-size:0.84rem;color:var(--text-light);margin-top:4px;">完整学期全程跟进，根据最终升学/求职结果执行部分退款机制</p>
+            </div>
+            <div class="price-item">
+                <strong>D. 纯干货资料买断｜15-30元/份</strong>
+                <p style="font-size:0.84rem;color:var(--text-light);margin-top:4px;">师姐整理管院内部资料包，一次性买断永久查看</p>
+            </div>
+            <div class="modal-buttons">
+                <button class="btn btn-soft" onclick="closePriceModal()">关闭</button>
+                <button class="btn btn-primary" onclick="confirmOrder()">预约咨询师姐</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentTeacher = "";
+        // 切换底部Tab
+        function switchTab(pageId, el) {
+            document.querySelectorAll('.tab-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            el.classList.add('active');
+            switchPage(pageId);
+        }
+        // 切换页面
+        function switchPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+        }
+        // 打开师姐付费弹窗，填充师姐姓名
+        function showPriceModal(name, major, tag, desc) {
+            currentTeacher = name;
+            document.getElementById('modalTeacherName').innerText = `${name}｜${major} ${tag} 全套陪伴方案`;
+            document.getElementById('priceModal').style.display = 'flex';
+        }
+        // 关闭付费弹窗
+        function closePriceModal() {
+            document.getElementById('priceModal').style.display = 'none';
+        }
+        // 确认预约
+        function confirmOrder() {
+            closePriceModal();
+            alert(`已发起${currentTeacher}预约意向，稍后师姐将通过社群联系你确认服务形式与付费模式！`);
+        }
+    </script>
+</body>
+</html>
